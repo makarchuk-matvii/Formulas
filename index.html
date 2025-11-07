@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormuLab — тренажер формул</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f3f9ff;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background: #1f7aec;
+      color: white;
+      padding: 15px 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav button {
+      background: white;
+      border: 2px solid #1f7aec;
+      border-radius: 10px;
+      color: #1f7aec;
+      font-weight: 600;
+      padding: 8px 14px;
+      margin: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    nav button:hover {
+      background: #1f7aec;
+      color: white;
+    }
+
+    .card {
+      width: 280px;
+      height: 180px;
+      perspective: 1000px;
+      display: inline-block;
+      margin: 20px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding: 10px;
+    }
+
+    .card-back {
+      background: #e8f1ff;
+      transform: rotateY(180deg);
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #555;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>📘 FormuLab — тренажер формул</header>
+
+  <nav>
+    <button onclick="showCategory('algebra')">Алгебра</button>
+    <button onclick="showCategory('geometry')">Геометрія</button>
+    <button onclick="showCategory('trig')">Тригонометрія</button>
+  </nav>
+
+  <div id="cards"></div>
+
+  <footer>© 2025 FormuLab | Освітній проєкт для МАН</footer>
+
+  <script>
+    const formulas = {
+      algebra: [
+        { front: "Формула квадрату суми", back: "(a + b)² = a² + 2ab + b²" },
+        { front: "Формула квадрату різниці", back: "(a - b)² = a² - 2ab + b²" },
+        { front: "Різниця квадратів", back: "a² - b² = (a - b)(a + b)" },
+      ],
+      geometry: [
+        { front: "Площа прямокутника", back: "S = a · b" },
+        { front: "Площа трикутника", back: "S = ½ · a · h" },
+        { front: "Площа кола", back: "S = πr²" },
+        { front: "Довжина кола", back: "L = 2πr" },
+      ],
+      trig: [
+        { front: "Основна тригонометрична тотожність", back: "sin²α + cos²α = 1" },
+        { front: "tan через sin і cos", back: "tan α = sin α / cos α" },
+        { front: "Формула синуса подвійного кута", back: "sin(2α) = 2sinαcosα" },
+      ],
+    };
+
+    function showCategory(category) {
+      const container = document.getElementById("cards");
+      container.innerHTML = "";
+      formulas[category].forEach((f) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-front">${f.front}</div>
+            <div class="card-back">${f.back}</div>
+          </div>`;
+        card.onclick = () => card.classList.toggle("flipped");
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
